@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://cdk6hwb4hi2wc"]
+
+[ext_resource type="Script" path="res://Player/player.gd" id="1_2f8j2"]
+[ext_resource type="PackedScene" uid="uid://bpd6v8uswnoqh" path="res://grappleGunBase.glb" id="2_xdtrn"]
+[ext_resource type="PackedScene" uid="uid://dpks1p1enmexc" path="res://grappleGunHook.glb" id="3_dognp"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3rsb5"]
+radius = 0.3
+height = 1.8
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_2f8j2")
+speed = null
+acceleration = null
+jump_height = 3.0
+camera_sens = 3.5
+boost_multiplier = null
+boost_duration = null
+rope_speed = null
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+fov = 80.0
+
+[node name="grappleGunBase" parent="Camera" instance=ExtResource("2_xdtrn")]
+transform = Transform3D(0.149906, -0.0485988, 0.0196077, 0.0524044, 0.138684, -0.0569097, 0.000292648, 0.0601921, 0.146953, 0.47, -0.348, -0.411)
+
+[node name="CShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_3rsb5")
+
+[node name="grappleGunHook" parent="." instance=ExtResource("3_dognp")]
+transform = Transform3D(0.153948, 0.0336719, 0.0196077, -0.0247243, 0.146179, -0.0569097, -0.0301159, 0.0521173, 0.146953, 0.47, 1.337, -0.411)
+
+[node name="HookRay" type="RayCast3D" parent="grappleGunHook"]

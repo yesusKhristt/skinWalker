@@ -1,0 +1,69 @@
+[gd_scene load_steps=4 format=3 uid="uid://cdk6hwb4hi2wc"]
+
+[ext_resource type="Script" path="res://Player/player.gd" id="1_2f8j2"]
+[ext_resource type="PackedScene" uid="uid://v04dnbs5cn6s" path="res://grappleGun1.glb" id="2_lbca3"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3rsb5"]
+radius = 0.3
+height = 1.8
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_2f8j2")
+speed = null
+acceleration = null
+jump_height = 3.0
+camera_sens = 3.5
+boost_multiplier = null
+boost_duration = null
+rope_speed = null
+
+[node name="CShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_3rsb5")
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+fov = 80.0
+
+[node name="grappleGun1" parent="Camera" instance=ExtResource("2_lbca3")]
+transform = Transform3D(0.0925921, 0.0125443, -0.0132715, -0.0156297, 0.0899083, -0.0240627, 0.00944483, 0.0258058, 0.0902865, 0.466446, -0.26539, -0.326512)
+
+[node name="Skeleton3D" parent="Camera/grappleGun1/Armature" index="0"]
+bones/1/rotation = Quaternion(0.376247, -0.0852807, 0.897138, -0.215196)
+bones/3/rotation = Quaternion(0.888216, -0.21489, 0.398291, -0.0791074)
+bones/5/rotation = Quaternion(0.879329, -0.216562, -0.417546, 0.0744072)
+bones/7/rotation = Quaternion(-0.356719, 0.0889767, 0.905713, -0.210995)
+
+[node name="Circle_005" parent="Camera/grappleGun1/Armature/Skeleton3D" index="0"]
+transform = Transform3D(0.989242, 0.0127527, 0.145728, 0.00904849, 0.988951, -0.147968, -0.146005, 0.147695, 0.978197, 0.501598, -0.513242, -0.384715)
+
+[node name="Circle_004" parent="Camera/grappleGun1/Armature/Skeleton3D" index="1"]
+transform = Transform3D(0.990163, -0.0172333, -0.138854, -0.00448903, 0.987962, -0.154629, 0.139847, 0.153732, 0.978166, -0.473073, -0.541011, -0.384699)
+
+[node name="Circle_007" parent="Camera/grappleGun1/Armature/Skeleton3D" index="2"]
+transform = Transform3D(0.991007, 0.0210852, -0.132135, 0.000317574, 0.987133, 0.159901, 0.133806, -0.158505, 0.978249, -0.445683, 0.563524, -0.383079)
+
+[node name="Circle_006" parent="Camera/grappleGun1/Armature/Skeleton3D" index="3"]
+transform = Transform3D(0.988389, -0.00866795, 0.151703, -0.0130886, 0.989804, 0.141831, -0.151385, -0.14217, 0.978197, 0.526534, 0.487766, -0.384561)
+
+[node name="Skeleton3D" parent="Camera/grappleGun1/Armature_001" index="0"]
+bones/2/rotation = Quaternion(-0.0085466, -0.0174291, -0.0170092, 0.999667)
+bones/5/rotation = Quaternion(0.00862073, -0.00862049, -0.707054, 0.707054)
+bones/6/rotation = Quaternion(-0.00854658, 0.0174291, 0.0170092, 0.999667)
+
+[node name="Circle_003" parent="Camera/grappleGun1/Armature_001/Skeleton3D" index="0"]
+transform = Transform3D(0.721967, -0.691772, 0.0146831, 0.497334, 0.533563, 0.684082, -0.481063, -0.486583, 0.729257, 0.0119873, 0.169125, -0.0443181)
+
+[node name="Circle_001" parent="Camera/grappleGun1/Armature_001/Skeleton3D" index="1"]
+transform = Transform3D(0.707107, -0.707107, 6.97595e-08, 0.707107, 0.707107, 7.57225e-08, -5.18655e-08, -6.35864e-08, 1, 0.0091637, 0.00379566, 0)
+
+[node name="Circle_009" parent="Camera/grappleGun1/Armature_001/Skeleton3D" index="2"]
+transform = Transform3D(0.725746, 0.6871, -0.0344396, -0.127244, 0.183261, 0.974794, 0.676093, -0.703071, 0.220431, -0.016394, 0.249901, -0.15415)
+
+[node name="Circle_008" parent="Camera/grappleGun1/Armature_001/Skeleton3D" index="3"]
+transform = Transform3D(0.707107, 0.707107, -6.97595e-08, -0.707107, 0.707107, 7.85165e-08, 5.38887e-08, -6.55132e-08, 1, -0.0091637, 0.00379567, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Camera/grappleGun1"]
+transform = Transform3D(1, 3.72529e-08, -7.45058e-09, -2.04891e-08, 1, 2.98023e-08, 7.45058e-09, 0, 1, 0, 0, 0)
+
+[editable path="Camera/grappleGun1"]

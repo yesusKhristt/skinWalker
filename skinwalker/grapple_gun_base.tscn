@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://c1opivog6vffj"]
+
+[ext_resource type="PackedScene" uid="uid://bpd6v8uswnoqh" path="res://grappleGunBase.glb" id="1_73eak"]
+[ext_resource type="Script" path="res://grapple_gun_base.gd" id="2_8h12s"]
+
+[node name="grappleGunBase" instance=ExtResource("1_73eak")]
+script = ExtResource("2_8h12s")
+
+[node name="Skeleton3D" parent="Armature_001" index="0"]
+bones/1/rotation = Quaternion(0.00862074, 0.0086205, 0.707054, 0.707054)
+bones/2/rotation = Quaternion(-0.0085466, -0.0174291, -0.0170092, 0.999667)
+bones/5/rotation = Quaternion(0.00862073, -0.00862049, -0.707054, 0.707054)
+bones/6/rotation = Quaternion(-0.00854658, 0.0174291, 0.0170092, 0.999667)
+
+[node name="grappleGunRotor1" parent="Armature_001/Skeleton3D" index="0"]
+transform = Transform3D(0.721967, -0.691772, 0.0146831, 0.497334, 0.533563, 0.684082, -0.481063, -0.486583, 0.729257, 0.0119873, 0.169125, -0.0443181)
+
+[node name="grappleGunMortor1" parent="Armature_001/Skeleton3D" index="1"]
+transform = Transform3D(0.707107, -0.707107, 6.97595e-08, 0.707107, 0.707107, 7.29286e-08, -5.05167e-08, -6.23018e-08, 1, 0.0091637, 0.00379566, 0)
+
+[node name="grappleGunRotor2" parent="Armature_001/Skeleton3D" index="2"]
+transform = Transform3D(0.725746, 0.6871, -0.0344396, -0.127244, 0.183261, 0.974794, 0.676093, -0.703071, 0.220431, -0.016394, 0.249901, -0.15415)
+
+[node name="grappleGunMotor2" parent="Armature_001/Skeleton3D" index="3"]
+transform = Transform3D(0.707107, 0.707107, -6.97595e-08, -0.707107, 0.707107, 7.57225e-08, 5.25399e-08, -6.42287e-08, 1, -0.0091637, 0.00379566, 0)

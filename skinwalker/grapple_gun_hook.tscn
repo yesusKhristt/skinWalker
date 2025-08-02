@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://ci2uym6gsl338"]
+
+[ext_resource type="PackedScene" uid="uid://dpks1p1enmexc" path="res://grappleGunHook.glb" id="1_iklfj"]
+[ext_resource type="Script" path="res://grapple_gun_hook.gd" id="2_pupyn"]
+
+[node name="grappleGunHook" instance=ExtResource("1_iklfj")]
+script = ExtResource("2_pupyn")
+
+[node name="hookBlade1" parent="Armature/Skeleton3D" index="0"]
+transform = Transform3D(0.989242, 0.0127527, 0.145728, 0.00904858, 0.988951, -0.147968, -0.146005, 0.147695, 0.978197, 0.501598, -0.513241, -0.384715)
+
+[node name="hookBlade4" parent="Armature/Skeleton3D" index="1"]
+transform = Transform3D(0.990163, -0.0172335, -0.138854, -0.00448895, 0.987962, -0.15463, 0.139848, 0.153732, 0.978166, -0.473073, -0.541011, -0.384698)
+
+[node name="hookBlade3" parent="Armature/Skeleton3D" index="2"]
+transform = Transform3D(0.991007, 0.0210852, -0.132135, 0.000317752, 0.987133, 0.159901, 0.133806, -0.158505, 0.978249, -0.445683, 0.563524, -0.383078)
+
+[node name="hookBlade2" parent="Armature/Skeleton3D" index="3"]
+transform = Transform3D(0.988389, -0.00866789, 0.151703, -0.0130887, 0.989804, 0.141831, -0.151385, -0.14217, 0.978197, 0.526534, 0.487766, -0.384561)

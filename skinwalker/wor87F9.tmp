@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://m4r3ynmx55ip"]
+
+[ext_resource type="Script" path="res://world.gd" id="1_67hkc"]
+[ext_resource type="PackedScene" uid="uid://dyf1pob7wp6xg" path="res://map.tscn" id="2_hau7d"]
+[ext_resource type="Script" path="res://map.gd" id="3_7lu30"]
+[ext_resource type="PackedScene" uid="uid://cdk6hwb4hi2wc" path="res://Player/player.tscn" id="3_cu23s"]
+
+[node name="world" type="Node3D"]
+script = ExtResource("1_67hkc")
+
+[node name="map" parent="." instance=ExtResource("2_hau7d")]
+script = ExtResource("3_7lu30")
+
+[node name="Player" parent="." instance=ExtResource("3_cu23s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.4712, 6.82737, -4.67759)
+speed = 10.0
+acceleration = 100.0
+boost_multiplier = 10.0
+boost_duration = 1.0
+rope_speed = 100.0
